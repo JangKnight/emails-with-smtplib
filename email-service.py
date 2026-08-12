@@ -23,7 +23,9 @@ def main():
     email_sent = purely_send_email(sender_email, receiver_email, content)
 
     if not email_sent:
-        print("PurelyMail email process failed... Trying to send email using Gmail SMTP server...\n")
+        print(
+            "PurelyMail email process failed... Trying to send email using Gmail SMTP server...\n"
+        )
         sender_email = os.getenv("GMAIL")
         print("reinitializing...\n")
         email_sent = gmail_send_email(sender_email, receiver_email, content)
@@ -39,7 +41,6 @@ def main():
 
     if not email_sent:
         print("Gmail emailing process failed... Email could not be sent.")
-
 
 
 def purely_api_send_email(send_from, send_to, subject, message):
@@ -58,7 +59,7 @@ def purely_api_send_email(send_from, send_to, subject, message):
         "sender": send_from,
         "recipient": send_to,
         "subject": subject,
-        "textBody": message
+        "textBody": message,
     }
 
     try:
@@ -72,6 +73,7 @@ def purely_api_send_email(send_from, send_to, subject, message):
     except Exception as e:
         print(f"Error sending email via PurelyMail API: {e}")
         return False
+
 
 def purely_send_email(send_from, send_to, content):
     sent = False
@@ -112,6 +114,7 @@ def purely_send_email(send_from, send_to, content):
     print()
     return sent
 
+
 def gmail_send_email(send_from, send_to, content):
     sent = False
     server_app_password = str(os.getenv("GMAIL_PASSWORD"))
@@ -147,10 +150,9 @@ def gmail_send_email(send_from, send_to, content):
         except Exception as e:
             print(f"Error sending email: {e}")
 
-
-
     print()
     return sent
+
 
 if __name__ == "__main__":
     main()
