@@ -23,7 +23,7 @@ def main():
     print("initializing...\n")
     email_sent = purely_send_email(sender_email, receiver_email, content)
 
-    email_sent = False  # THIS IS A TESTING LINE TO FORCE GMAIL SMTP SEND, REMOVE THIS LINE WHEN DONE TESTING
+    #email_sent = False  # THIS IS A TESTING LINE TO FORCE GMAIL SMTP SEND, REMOVE THIS LINE WHEN DONE TESTING
 
     if not email_sent:
         print(
@@ -47,6 +47,11 @@ def main():
 
 
 def purely_api_send_email(send_from, send_to, subject, message):
+    '''
+    Purpose: Send an email using the PurelyMail API.
+    Reality: This API functionality doesn't even exist lol. :/
+    '''
+
     api_key = str(os.getenv("PURELY_API_KEY"))
     if not api_key:
         print("PURELY_API_KEY environment variable not set, skipping...")
