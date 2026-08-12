@@ -11,6 +11,7 @@ dotenv.load_dotenv()
 
 
 def main():
+    email_sent = False
     sender_email = os.getenv("SENDER_EMAIL", "sender@test.com")
     receiver_email = os.getenv("RECEIVER_EMAIL", "receiver@test.com")
     subject = os.getenv("EMAIL_SUBJECT", "Test Email")
@@ -21,6 +22,8 @@ def main():
         return
     print("initializing...\n")
     email_sent = purely_send_email(sender_email, receiver_email, content)
+
+    email_sent = False  # THIS IS A TESTING LINE TO FORCE GMAIL SMTP SEND, REMOVE THIS LINE WHEN DONE TESTING
 
     if not email_sent:
         print(
@@ -110,7 +113,6 @@ def purely_send_email(send_from, send_to, content):
                 sent = True
         except Exception as e:
             print(f"Error sending email: {e}")
-
     print()
     return sent
 
